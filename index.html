@@ -379,6 +379,10 @@ td.z{color:#B3172C}
 /* 5 · PLANS */
 .plans{background:linear-gradient(135deg,#FFFFFF 0%,var(--niebla) 60%,var(--lila) 100%)}
 .sec-head.center{align-items:center;text-align:center;margin-inline:auto}
+.launch{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;width:fit-content;max-width:100%;margin:0 auto 34px;padding:10px 22px 10px 10px;border-radius:999px;background:var(--noche);color:#fff;box-shadow:0 18px 36px -20px rgba(28,11,56,.6)}
+.launch-tag{background:var(--sun);color:var(--noche);font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:8px 14px;border-radius:999px}
+.launch-text{font-weight:700;font-size:1.05rem}
+@media (max-width:520px){.launch{border-radius:20px;padding:14px 16px;text-align:center;margin-bottom:28px}.launch-text{font-size:.98rem}}
 .plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:920px;margin:0 auto}
 .plan{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:32px;display:flex;flex-direction:column;gap:18px;box-shadow:0 24px 50px -36px rgba(28,11,56,.4)}
 .plan h3{font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
@@ -778,6 +782,7 @@ dialog.vid.vertical video{aspect-ratio:9/16}
       <h2 id="plan-h">Elegí cómo querés <em>empezar.</em></h2>
       <p class="lead">Dos planes mensuales para que tus ventas por redes estén en un solo lugar.</p>
     </div>
+    <p class="launch"><span class="launch-tag">Oferta de lanzamiento</span><span class="launch-text">Gratis el primer mes en los dos planes</span></p>
     <div class="plan-grid">
       <article class="plan">
         <h3>Fluxy Commerce</h3>
