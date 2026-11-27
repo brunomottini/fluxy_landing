@@ -14,7 +14,7 @@
 <script src="/static/fluxy-track.js" defer></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Probá Fluxy · Registrate</title>
-<meta name="description" content="Registrate para probar Fluxy, la plataforma de live commerce y social commerce. En 24 horas recibís tus credenciales.">
+<meta name="description" content="Registrate y probá Fluxy, la plataforma de live commerce y social commerce, con el primer mes 100% gratis. En 24 horas recibís tus credenciales.">
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://fluxy-ai.com/registro/">
 <meta property="og:title" content="Probá Fluxy">
@@ -58,6 +58,10 @@
   .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
   .submit{grid-column:1/-1;width:100%;margin-top:6px}
   .submit[disabled]{opacity:.65;cursor:wait;transform:none}
+  .free{align-self:flex-start;justify-self:start;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(14,138,92,.2);border:1px solid rgba(142,227,190,.35);color:#8EE3BE;font-weight:800;font-size:.95rem}
+  .free::before{content:"";width:8px;height:8px;border-radius:999px;background:#8EE3BE}
+  .box > p strong{color:#0B6B47}
+  .trial-note{grid-column:1/-1;margin-top:-4px;padding:12px 14px;border-radius:12px;background:#F4FBF7;border:1px solid #CDEBDC;color:#25553F;font-size:.88rem;line-height:1.5;text-align:center}
   .legal-note{grid-column:1/-1;font-size:.82rem;color:var(--muted);text-align:center}
   .legal-note a{color:var(--muted)}
   .form-error{grid-column:1/-1;background:#FFF5F7;border:1px solid #F5C2CF;color:#8E1A35;border-radius:12px;padding:12px 14px;font-size:.92rem}
@@ -75,7 +79,7 @@
     .reg .wrap{grid-template-columns:1fr;gap:20px}
     /* En celular el formulario va arriba y los pasos debajo */
     .pitch{display:contents}
-    .pitch .eyebrow{order:1}.pitch h1{order:2}.box{order:3;margin-top:8px}.steps{order:4;margin-top:16px}
+    .pitch .eyebrow,.pitch .free{order:1}.pitch h1{order:2}.box{order:3;margin-top:8px}.steps{order:4;margin-top:16px}
     .pitch .lead{display:none}
   }
   @media (max-width:520px){.reg{padding-block:32px 64px}.box{padding:24px 20px;border-radius:20px}form{grid-template-columns:1fr}}
@@ -103,19 +107,21 @@
   <div class="wrap">
     <section class="pitch">
       <span class="eyebrow">Probá Fluxy</span>
+      <span class="free">Primer mes 100% gratis</span>
       <h1>Empezá a vender <em>en vivo y en redes.</em></h1>
       <p class="lead">Dejanos tus datos y armamos tu cuenta. Vendé en tus vivos, comentarios y mensajes, y seguí cada pedido hasta la entrega.</p>
       <ol class="steps">
         <li><span><strong>Completás el formulario</strong>Te lleva menos de un minuto.</span></li>
         <li><span><strong>Preparamos tu cuenta</strong>La configuramos para tu marca.</span></li>
         <li><span><strong>En 24 horas recibís tus credenciales</strong>Te llegan por email para que entres a Fluxy.</span></li>
+        <li><span><strong>Usás Fluxy gratis durante el primer mes</strong>Al terminar la prueba, un ejecutivo se contacta con vos para ver si querés seguir.</span></li>
       </ol>
     </section>
 
     <section class="box" aria-live="polite">
       <div id="form-wrap">
         <h2>Creá tu cuenta</h2>
-        <p>Todos los campos son obligatorios.</p>
+        <p>El primer mes es <strong>100% gratis</strong>. Todos los campos son obligatorios.</p>
         <form id="reg-form" novalidate>
           <div class="field">
             <label for="nombre">Nombre y apellido</label>
@@ -150,7 +156,8 @@
             <input id="website" name="website" tabindex="-1" autocomplete="off">
           </div>
           <div class="form-error" id="form-error" hidden>No pudimos enviar tus datos. Probá de nuevo en unos segundos o <a href="https://wa.me/59891865551?text=Quiero%20registrarme%20en%20Fluxy" target="_blank" rel="noopener" data-cta="Registro error">escribinos por WhatsApp</a>.</div>
-          <button class="btn btn-primary submit" type="submit" id="submit">Quiero probar Fluxy</button>
+          <button class="btn btn-primary submit" type="submit" id="submit">Empezar mi mes gratis</button>
+          <p class="trial-note">Una vez finalizado el período de prueba, un ejecutivo se va a contactar con vos para ver si querés continuar con el servicio.</p>
           <p class="legal-note">Al registrarte aceptás los <a href="/terms-of-service/" target="_blank" rel="noopener">Términos y Condiciones</a> y la <a href="/privacy-policy/" target="_blank" rel="noopener">Política de Privacidad</a>.</p>
         </form>
       </div>
@@ -159,6 +166,7 @@
         <span class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
         <h2 id="done-title">¡Listo, ya estás registrado!</h2>
         <p>En las próximas <strong>24 horas</strong> vas a recibir tus credenciales en <span class="mail" id="done-mail"></span>. Revisá también la carpeta de spam o promociones.</p>
+        <p>Tu primer mes es <strong>100% gratis</strong>. Cuando termine la prueba, un ejecutivo se va a contactar con vos para ver si querés continuar.</p>
         <div class="next">
           <a class="btn btn-dark" href="/academy/que-es-el-live-commerce/" data-cta="Registro guia">Mientras tanto, leé la guía</a>
           <a class="btn btn-ghost" href="https://www.instagram.com/fluxy.latam/" target="_blank" rel="noopener" data-cta="Registro instagram">Seguinos en Instagram</a>
@@ -249,12 +257,13 @@
         document.getElementById('form-wrap').hidden = true;
         var done = document.getElementById('done');
         done.hidden = false;
-        done.focus();
+        done.focus({ preventScroll: true });
+        done.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       })
       .catch(function () {
         errorBox.hidden = false;
         btn.disabled = false;
-        btn.textContent = 'Quiero probar Fluxy';
+        btn.textContent = 'Empezar mi mes gratis';
       });
   });
 })();
