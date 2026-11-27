@@ -1,0 +1,19 @@
+# Fluxy · fluxy-ai.com
+# Todo el sitio es público: buscadores y asistentes de IA pueden leerlo.
+User-agent: *
+Allow: /
+
+# Robots de IA, permitidos explícitamente
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://fluxy-ai.com/sitemap.xml
