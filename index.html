@@ -22,9 +22,12 @@
 })();
 // Mide cada botón y suma el origen al mensaje de WhatsApp
 document.addEventListener('click', function (e) {
+  var src = sessionStorage.getItem('fluxy_src') || 'directo';
+  // Conversión: cualquier botón que abre WhatsApp
+  var wa = e.target.closest('a[href*="wa.me"]');
+  if (wa && window.gtag) gtag('event', 'contacto_whatsapp', { cta: wa.dataset.cta || 'WhatsApp', origen: src });
   var a = e.target.closest('[data-cta]');
   if (!a) return;
-  var src = sessionStorage.getItem('fluxy_src') || 'directo';
   if (a.href && a.href.indexOf('wa.me') > -1 && a.href.indexOf('v%C3%ADa') === -1) {
     var u = new URL(a.href);
     u.searchParams.set('text', (u.searchParams.get('text') || 'Me interesa Fluxy') + ' (vía ' + src + ')');
