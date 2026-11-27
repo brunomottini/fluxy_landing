@@ -55,6 +55,12 @@
   input:focus,select:focus{outline:none;border-color:var(--pink);background:#fff}
   input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#D12B4F;background:#FFF5F7}
   .err{font-size:.82rem;color:#B3203F;min-height:0}
+  .contact{grid-column:1/-1;display:flex;flex-direction:column;gap:10px;padding-top:4px}
+  .opt{font-weight:500;color:var(--muted)}
+  .contact-title{font-weight:700;font-size:.88rem}
+  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .contact-grid label{font-weight:600;font-size:.84rem}
+  .contact[aria-invalid="true"] input{border-color:#D12B4F;background:#FFF5F7}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
   .submit{grid-column:1/-1;width:100%;margin-top:6px}
   .submit[disabled]{opacity:.65;cursor:wait;transform:none}
@@ -84,7 +90,7 @@
     .pitch .lead{display:none}
     .box-badge{display:none}
   }
-  @media (max-width:520px){.reg{padding-block:32px 64px}.box{padding:24px 20px;border-radius:20px}form{grid-template-columns:1fr}}
+  @media (max-width:520px){.reg{padding-block:32px 64px}.box{padding:24px 20px;border-radius:20px}form{grid-template-columns:1fr}.contact-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="night">
@@ -123,7 +129,7 @@
       <span class="box-badge" aria-hidden="true">Primer mes gratis</span>
       <div id="form-wrap">
         <h2>Activá tu cuenta</h2>
-        <p>El primer mes es <strong>100% gratis</strong>. Todos los campos son obligatorios.</p>
+        <p>El primer mes es <strong>100% gratis</strong>.</p>
         <form id="reg-form" novalidate>
           <div class="field">
             <label for="nombre">Nombre y apellido</label>
@@ -148,13 +154,8 @@
             </select>
             <span class="err" id="pais-err"></span>
           </div>
-          <div class="field">
-            <label for="redes">Instagram o TikTok</label>
-            <input id="redes" name="redes" required maxlength="120" placeholder="@tumarca" autocapitalize="off" spellcheck="false">
-            <span class="err" id="redes-err"></span>
-          </div>
-          <div class="field">
-            <label for="ventas">Ventas por mes</label>
+          <div class="field full">
+            <label for="ventas">¿Cuántas ventas hacés por mes?</label>
             <select id="ventas" name="ventas" required>
               <option value="" selected disabled>Elegí un rango</option>
               <option>0 a 500</option>
@@ -162,6 +163,24 @@
               <option>2.000 o más</option>
             </select>
             <span class="err" id="ventas-err"></span>
+          </div>
+          <div class="contact full" id="contacto-group" role="group" aria-labelledby="contacto-title" aria-describedby="contacto-err">
+            <p class="contact-title" id="contacto-title">¿Dónde te encontramos? <span class="opt">Completá al menos uno.</span></p>
+            <div class="contact-grid">
+              <div class="field">
+                <label for="telefono">Teléfono</label>
+                <input id="telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="+598 99 123">
+              </div>
+              <div class="field">
+                <label for="instagram">Instagram</label>
+                <input id="instagram" name="instagram" maxlength="80" placeholder="@tumarca" autocapitalize="off" spellcheck="false">
+              </div>
+              <div class="field">
+                <label for="tiktok">TikTok</label>
+                <input id="tiktok" name="tiktok" maxlength="80" placeholder="@tumarca" autocapitalize="off" spellcheck="false">
+              </div>
+            </div>
+            <span class="err" id="contacto-err"></span>
           </div>
           <div class="hp" aria-hidden="true">
             <label for="website">No completar</label>
@@ -229,9 +248,26 @@
     email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || 'Revisá el email, parece incompleto.'; },
     marca: function (v) { return v.length >= 2 || 'Contanos el nombre de tu marca.'; },
     pais: function (v) { return !!v || 'Elegí tu país.'; },
-    redes: function (v) { return v.replace('@', '').length >= 2 || 'Dejanos la cuenta donde vendés.'; },
     ventas: function (v) { return !!v || 'Elegí un rango.'; }
   };
+  // Teléfono, Instagram y TikTok son opcionales, pero tiene que haber al menos uno
+  var contactFields = ['telefono', 'instagram', 'tiktok'];
+  function validateContact() {
+    var tel = form.elements.telefono.value.trim();
+    var ig = form.elements.instagram.value.replace('@', '').trim();
+    var tt = form.elements.tiktok.value.replace('@', '').trim();
+    var msg = '';
+    if (!tel && !ig && !tt) msg = 'Dejanos al menos un teléfono, Instagram o TikTok.';
+    else if (tel && tel.replace(/\D/g, '').length < 7) msg = 'Revisá el teléfono, parece incompleto.';
+    document.getElementById('contacto-group').setAttribute('aria-invalid', msg ? 'true' : 'false');
+    document.getElementById('contacto-err').textContent = msg;
+    return !msg;
+  }
+  contactFields.forEach(function (name) {
+    form.elements[name].addEventListener('input', function () {
+      if (document.getElementById('contacto-group').getAttribute('aria-invalid') === 'true') validateContact();
+    });
+  });
 
   function validate(name) {
     var el = form.elements[name], ok = checks[name](el.value.trim());
@@ -250,11 +286,12 @@
     errorBox.hidden = true;
     var first = null;
     Object.keys(checks).forEach(function (name) { if (!validate(name) && !first) first = form.elements[name]; });
+    if (!validateContact() && !first) first = form.elements.telefono;
     if (first) { first.focus(); return; }
 
     var origen = sessionStorage.getItem('fluxy_src') || 'directo';
     var data = new URLSearchParams();
-    ['nombre', 'email', 'marca', 'pais', 'redes', 'ventas', 'website'].forEach(function (k) { data.append(k, form.elements[k].value.trim()); });
+    ['nombre', 'email', 'telefono', 'marca', 'pais', 'instagram', 'tiktok', 'ventas', 'website'].forEach(function (k) { data.append(k, form.elements[k].value.trim()); });
     data.append('origen', origen);
 
     btn.disabled = true;
