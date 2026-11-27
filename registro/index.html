@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js): Analytics + Ads -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-23Y5TBLYTM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-23Y5TBLYTM');
+  gtag('config', 'AW-17725808040');
+</script>
+<script src="/static/fluxy-track.js" defer></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Probá Fluxy · Registrate</title>
+<meta name="description" content="Registrate para probar Fluxy, la plataforma de live commerce y social commerce. En 24 horas recibís tus credenciales.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://fluxy-ai.com/registro/">
+<meta property="og:title" content="Probá Fluxy">
+<meta property="og:description" content="Registrate y en 24 horas recibís tus credenciales para empezar a vender en vivo y en redes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fluxy-ai.com/registro/">
+<meta property="og:image" content="https://fluxy-ai.com/assets/poster.jpg">
+<meta property="og:site_name" content="Fluxy">
+<meta property="og:locale" content="es_UY">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/static/academy.css">
+<style>
+  .reg{padding-block:56px 96px;background:
+    radial-gradient(520px 380px at 8% 12%, rgba(247,7,118,.22), transparent 70%),
+    radial-gradient(640px 480px at 95% 30%, rgba(155,107,223,.25), transparent 70%),
+    var(--noche)}
+  .reg .wrap{display:grid;grid-template-columns:1fr minmax(0,520px);gap:56px;align-items:start}
+  .pitch{display:flex;flex-direction:column;gap:18px;padding-top:12px}
+  .pitch h1{font-size:clamp(2.3rem,1.4rem + 3.4vw,3.8rem)}
+  .steps{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:14px;counter-reset:s}
+  .steps li{display:flex;gap:14px;align-items:flex-start;color:var(--on-noche-muted)}
+  .steps li::before{counter-increment:s;content:counter(s);flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:999px;background:rgba(247,7,118,.18);color:#FB69AD;font-weight:800;font-size:.95rem}
+  .steps strong{color:#fff;display:block}
+  .box{background:#fff;color:var(--ink);border-radius:24px;padding:32px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+  .box h2{font-size:1.5rem;letter-spacing:-.02em}
+  .box > p{color:var(--muted);margin-top:6px;font-size:.95rem}
+  form{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px;margin-top:24px}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field.full{grid-column:1/-1}
+  label{font-weight:700;font-size:.88rem}
+  label .opt{font-weight:500;color:var(--muted)}
+  input,select{font:500 1rem/1.2 var(--font);color:var(--ink);background:#FBF7FA;border:1.5px solid var(--line);border-radius:12px;min-height:50px;padding:0 14px;width:100%;transition:border-color .2s,background .2s}
+  input::placeholder{color:#A99DB8}
+  input:focus,select:focus{outline:none;border-color:var(--pink);background:#fff}
+  input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#D12B4F;background:#FFF5F7}
+  .err{font-size:.82rem;color:#B3203F;min-height:0}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .submit{grid-column:1/-1;width:100%;margin-top:6px}
+  .submit[disabled]{opacity:.65;cursor:wait;transform:none}
+  .legal-note{grid-column:1/-1;font-size:.82rem;color:var(--muted);text-align:center}
+  .legal-note a{color:var(--muted)}
+  .form-error{grid-column:1/-1;background:#FFF5F7;border:1px solid #F5C2CF;color:#8E1A35;border-radius:12px;padding:12px 14px;font-size:.92rem}
+  .form-error a{color:inherit;font-weight:700}
+  .done{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;padding:12px 4px}
+  .done .ok{display:grid;place-items:center;width:64px;height:64px;border-radius:999px;background:#DDF5EA;color:#0B6B47}
+  .done h2{font-size:1.7rem}
+  .done p{color:var(--muted);max-width:40ch}
+  .done .mail{color:var(--ink);font-weight:700;word-break:break-all}
+  .done .next{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:10px}
+  .done .next .btn{min-height:46px;font-size:.95rem}
+  .btn-ghost{background:transparent;color:var(--noche);border:1.5px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--noche);transform:translateY(-2px)}
+  @media (max-width:900px){
+    .reg .wrap{grid-template-columns:1fr;gap:20px}
+    /* En celular el formulario va arriba y los pasos debajo */
+    .pitch{display:contents}
+    .pitch .eyebrow{order:1}.pitch h1{order:2}.box{order:3;margin-top:8px}.steps{order:4;margin-top:16px}
+    .pitch .lead{display:none}
+  }
+  @media (max-width:520px){.reg{padding-block:32px 64px}.box{padding:24px 20px;border-radius:20px}form{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="night">
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="nav-logo" href="/" aria-label="Fluxy, inicio"><img src="/assets/logo-white.webp" alt="Fluxy" width="105" height="32"></a>
+    <nav class="nav-links" id="nav-links" aria-label="Principal">
+      <a href="/#como" data-cta="Funcionamiento">Cómo funciona</a>
+      <a href="/#planes" data-cta="Planes">Ver planes</a>
+      <a href="/academy/" data-cta="Academy">Academy</a>
+      <a class="btn btn-dark nav-login" href="https://app.fluxy-ai.com/login" target="_blank" rel="noopener" data-cta="Login">Iniciar sesión</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-dark" href="https://app.fluxy-ai.com/login" target="_blank" rel="noopener" data-cta="Login">Iniciar sesión</a>
+    </div>
+    <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main class="reg">
+  <div class="wrap">
+    <section class="pitch">
+      <span class="eyebrow">Probá Fluxy</span>
+      <h1>Empezá a vender <em>en vivo y en redes.</em></h1>
+      <p class="lead">Dejanos tus datos y armamos tu cuenta. Vendé en tus vivos, comentarios y mensajes, y seguí cada pedido hasta la entrega.</p>
+      <ol class="steps">
+        <li><span><strong>Completás el formulario</strong>Te lleva menos de un minuto.</span></li>
+        <li><span><strong>Preparamos tu cuenta</strong>La configuramos para tu marca.</span></li>
+        <li><span><strong>En 24 horas recibís tus credenciales</strong>Te llegan por email para que entres a Fluxy.</span></li>
+      </ol>
+    </section>
+
+    <section class="box" aria-live="polite">
+      <div id="form-wrap">
+        <h2>Creá tu cuenta</h2>
+        <p>Todos los campos son obligatorios.</p>
+        <form id="reg-form" novalidate>
+          <div class="field">
+            <label for="nombre">Nombre y apellido</label>
+            <input id="nombre" name="nombre" autocomplete="name" required maxlength="120">
+            <span class="err" id="nombre-err"></span>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="160" placeholder="vos@tumarca.com">
+            <span class="err" id="email-err"></span>
+          </div>
+          <div class="field">
+            <label for="marca">Marca o negocio</label>
+            <input id="marca" name="marca" autocomplete="organization" required maxlength="120">
+            <span class="err" id="marca-err"></span>
+          </div>
+          <div class="field">
+            <label for="pais">País</label>
+            <select id="pais" name="pais" autocomplete="country-name" required>
+              <option value="" selected disabled>Elegí tu país</option>
+              <option>Argentina</option><option>Bolivia</option><option>Brasil</option><option>Chile</option><option>Colombia</option><option>Costa Rica</option><option>Ecuador</option><option>El Salvador</option><option>Guatemala</option><option>Honduras</option><option>México</option><option>Nicaragua</option><option>Panamá</option><option>Paraguay</option><option>Perú</option><option>Puerto Rico</option><option>República Dominicana</option><option>Uruguay</option><option>Venezuela</option><option>Otro</option>
+            </select>
+            <span class="err" id="pais-err"></span>
+          </div>
+          <div class="field full">
+            <label for="redes">Instagram o TikTok de tu marca</label>
+            <input id="redes" name="redes" required maxlength="120" placeholder="@tumarca" autocapitalize="off" spellcheck="false">
+            <span class="err" id="redes-err"></span>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="website">No completar</label>
+            <input id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="form-error" id="form-error" hidden>No pudimos enviar tus datos. Probá de nuevo en unos segundos o <a href="https://wa.me/59891865551?text=Quiero%20registrarme%20en%20Fluxy" target="_blank" rel="noopener" data-cta="Registro error">escribinos por WhatsApp</a>.</div>
+          <button class="btn btn-primary submit" type="submit" id="submit">Quiero probar Fluxy</button>
+          <p class="legal-note">Al registrarte aceptás los <a href="/terms-of-service/" target="_blank" rel="noopener">Términos y Condiciones</a> y la <a href="/privacy-policy/" target="_blank" rel="noopener">Política de Privacidad</a>.</p>
+        </form>
+      </div>
+
+      <div class="done" id="done" hidden tabindex="-1">
+        <span class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <h2 id="done-title">¡Listo, ya estás registrado!</h2>
+        <p>En las próximas <strong>24 horas</strong> vas a recibir tus credenciales en <span class="mail" id="done-mail"></span>. Revisá también la carpeta de spam o promociones.</p>
+        <div class="next">
+          <a class="btn btn-dark" href="/academy/que-es-el-live-commerce/" data-cta="Registro guia">Mientras tanto, leé la guía</a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/fluxy.latam/" target="_blank" rel="noopener" data-cta="Registro instagram">Seguinos en Instagram</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div class="f-brand">
+        <img src="/assets/logo-white.webp" alt="Fluxy" width="105" height="32">
+        <p>La plataforma agéntica de Social Commerce.</p>
+      </div>
+      <div class="f-actions">
+        <nav class="social" aria-label="Redes sociales">
+          <a href="https://www.instagram.com/fluxy.latam/" target="_blank" rel="noopener"><img src="/assets/s-instagram.webp" alt="" width="18" height="18">Instagram</a>
+          <a href="https://www.tiktok.com/@fluxy.latam" target="_blank" rel="noopener"><img src="/assets/s-tiktok.webp" alt="" width="18" height="18">TikTok</a>
+          <a href="https://www.linkedin.com/company/fluxy-latam/" target="_blank" rel="noopener">LinkedIn</a>
+        </nav>
+        <a class="btn btn-wa" href="https://wa.me/59891865551" target="_blank" rel="noopener"><img src="/assets/s-whatsapp.webp" alt="" width="22" height="22">Hablemos por WhatsApp</a>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <div class="meta">
+        <span>© 2026 Fluxy</span>
+        <span class="sel">info@fluxy-ai.com</span>
+      </div>
+      <nav class="legal" aria-label="Legal">
+        <a href="/terms-of-service/" target="_blank" rel="noopener">Términos y Condiciones</a>
+        <a href="/privacy-policy/" target="_blank" rel="noopener">Políticas de Privacidad</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Envía cada registro a la planilla "Fluxy · Registros" (Google Sheets) a través de un Apps Script.
+(function () {
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbx07bMHtYt8LQdkTL13AY4Vgoq_M5m3VqX4_Iq6htLyNRIqD4Mu3P6viDRJHb9_m2ij/exec';
+  var form = document.getElementById('reg-form');
+  var btn = document.getElementById('submit');
+  var errorBox = document.getElementById('form-error');
+  var checks = {
+    nombre: function (v) { return v.length >= 2 || 'Contanos tu nombre.'; },
+    email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || 'Revisá el email, parece incompleto.'; },
+    marca: function (v) { return v.length >= 2 || 'Contanos el nombre de tu marca.'; },
+    pais: function (v) { return !!v || 'Elegí tu país.'; },
+    redes: function (v) { return v.replace('@', '').length >= 2 || 'Dejanos la cuenta donde vendés.'; }
+  };
+
+  function validate(name) {
+    var el = form.elements[name], ok = checks[name](el.value.trim());
+    var msg = ok === true ? '' : ok;
+    el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    document.getElementById(name + '-err').textContent = msg;
+    return !msg;
+  }
+  Object.keys(checks).forEach(function (name) {
+    form.elements[name].addEventListener('blur', function () { if (this.value) validate(name); });
+    form.elements[name].addEventListener('input', function () { if (this.getAttribute('aria-invalid') === 'true') validate(name); });
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    errorBox.hidden = true;
+    var first = null;
+    Object.keys(checks).forEach(function (name) { if (!validate(name) && !first) first = form.elements[name]; });
+    if (first) { first.focus(); return; }
+
+    var origen = sessionStorage.getItem('fluxy_src') || 'directo';
+    var data = new URLSearchParams();
+    ['nombre', 'email', 'marca', 'pais', 'redes', 'website'].forEach(function (k) { data.append(k, form.elements[k].value.trim()); });
+    data.append('origen', origen);
+
+    btn.disabled = true;
+    btn.textContent = 'Enviando…';
+    fetch(ENDPOINT, { method: 'POST', body: data })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res.ok) throw new Error(res.error || 'error');
+        if (window.gtag) gtag('event', 'registro', { origen: origen, pais: form.elements.pais.value });
+        var nombre = form.elements.nombre.value.trim().split(' ')[0];
+        document.getElementById('done-title').textContent = '¡Listo, ' + nombre + '!';
+        document.getElementById('done-mail').textContent = form.elements.email.value.trim();
+        document.getElementById('form-wrap').hidden = true;
+        var done = document.getElementById('done');
+        done.hidden = false;
+        done.focus();
+      })
+      .catch(function () {
+        errorBox.hidden = false;
+        btn.disabled = false;
+        btn.textContent = 'Quiero probar Fluxy';
+      });
+  });
+})();
+</script>
+</body>
+</html>
