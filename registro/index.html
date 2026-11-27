@@ -58,8 +58,9 @@
   .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
   .submit{grid-column:1/-1;width:100%;margin-top:6px}
   .submit[disabled]{opacity:.65;cursor:wait;transform:none}
-  .free{align-self:flex-start;justify-self:start;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(14,138,92,.2);border:1px solid rgba(142,227,190,.35);color:#8EE3BE;font-weight:800;font-size:.95rem}
-  .free::before{content:"";width:8px;height:8px;border-radius:999px;background:#8EE3BE}
+  .free{align-self:flex-start;justify-self:start;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:#FFD43B;color:var(--noche);font-weight:800;font-size:1rem;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 10px 24px -10px rgba(255,212,59,.6);transform:rotate(-2deg)}
+  .box{position:relative}
+  .box-badge{position:absolute;top:-17px;right:28px;background:#FFD43B;color:var(--noche);font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:8px 14px;border-radius:999px;box-shadow:0 8px 18px -6px rgba(28,11,56,.45);transform:rotate(3deg)}
   .box > p strong{color:#0B6B47}
   .trial-note{grid-column:1/-1;margin-top:-4px;padding:12px 14px;border-radius:12px;background:#F4FBF7;border:1px solid #CDEBDC;color:#25553F;font-size:.88rem;line-height:1.5;text-align:center}
   .legal-note{grid-column:1/-1;font-size:.82rem;color:var(--muted);text-align:center}
@@ -81,6 +82,7 @@
     .pitch{display:contents}
     .pitch .eyebrow,.pitch .free{order:1}.pitch h1{order:2}.box{order:3;margin-top:8px}.steps{order:4;margin-top:16px}
     .pitch .lead{display:none}
+    .box-badge{display:none}
   }
   @media (max-width:520px){.reg{padding-block:32px 64px}.box{padding:24px 20px;border-radius:20px}form{grid-template-columns:1fr}}
 </style>
@@ -112,13 +114,13 @@
       <p class="lead">Activá tu cuenta en 24 horas y vendé en tus vivos, comentarios y mensajes, siguiendo cada pedido hasta la entrega.</p>
       <ol class="steps">
         <li><span><strong>Te registrás</strong>Te lleva menos de un minuto.</span></li>
-        <li><span><strong>Tu cuenta se activa en 24 horas</strong>Es el tiempo que lleva dejar tu cuenta lista para usar.</span></li>
-        <li><span><strong>Recibís tus credenciales por email</strong>Apenas tu cuenta está activa, entrás a Fluxy y empezás a vender.</span></li>
+        <li><span><strong>Tu cuenta se activa en 24 horas</strong>Apenas está activa, te llegan tus credenciales por email y empezás a vender.</span></li>
         <li><span><strong>Usás Fluxy gratis durante el primer mes</strong>Al terminar la prueba, un ejecutivo se contacta con vos para ver si querés seguir.</span></li>
       </ol>
     </section>
 
     <section class="box" aria-live="polite">
+      <span class="box-badge" aria-hidden="true">Primer mes gratis</span>
       <div id="form-wrap">
         <h2>Activá tu cuenta</h2>
         <p>El primer mes es <strong>100% gratis</strong>. Todos los campos son obligatorios.</p>
