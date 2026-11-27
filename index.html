@@ -12,6 +12,27 @@
     gtag('config', 'G-23Y5TBLYTM');
     gtag('config', 'AW-17725808040');
   </script>
+<script>
+// Guarda de dónde vino la visita (UTM) mientras dure la visita
+(function () {
+  var p = new URLSearchParams(location.search);
+  if (p.get('utm_source')) {
+    sessionStorage.setItem('fluxy_src', p.get('utm_source') + (p.get('utm_content') ? '/' + p.get('utm_content') : ''));
+  }
+})();
+// Mide cada botón y suma el origen al mensaje de WhatsApp
+document.addEventListener('click', function (e) {
+  var a = e.target.closest('[data-cta]');
+  if (!a) return;
+  var src = sessionStorage.getItem('fluxy_src') || 'directo';
+  if (a.href && a.href.indexOf('wa.me') > -1 && a.href.indexOf('v%C3%ADa') === -1) {
+    var u = new URL(a.href);
+    u.searchParams.set('text', (u.searchParams.get('text') || 'Me interesa Fluxy') + ' (vía ' + src + ')');
+    a.href = u.toString();
+  }
+  if (window.gtag) gtag('event', 'cta_click', { cta: a.dataset.cta, origen: src });
+});
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Fluxy · Plataforma Agéntica de Social Commerce</title>
 <meta name="description" content="Fluxy, la plataforma agéntica de Social Commerce. Todo lo que vendés en videos y vivos, en un solo lugar.">
@@ -516,11 +537,11 @@ dialog.vid.vertical video{aspect-ratio:9/16}
   <div class="wrap">
     <a class="nav-logo" href="#top" aria-label="Fluxy, inicio"><img src="assets/logo.webp" alt="Fluxy" width="105" height="32"></a>
     <nav class="nav-links" aria-label="Principal">
-      <a href="#como">Cómo funciona</a>
-      <a href="#integraciones">Integraciones</a>
-      <a href="#planes">Ver planes</a>
+      <a href="#como" data-cta="Funcionamiento">Cómo funciona</a>
+      <a href="#integraciones" data-cta="Integraciones">Integraciones</a>
+      <a href="#planes" data-cta="Planes">Ver planes</a>
     </nav>
-    <a class="btn btn-primary" href="https://wa.me/59891865551?text=Me%20interesa%20Fluxy" target="_blank" rel="noopener">Probar Fluxy</a>
+    <a class="btn btn-primary" href="https://wa.me/59891865551?text=Me%20interesa%20Fluxy" target="_blank" rel="noopener" data-cta="Probar">Probar Fluxy</a>
   </div>
 </header>
 
@@ -533,8 +554,8 @@ dialog.vid.vertical video{aspect-ratio:9/16}
       <h1>Todo lo que vendés en videos y vivos, <em>en un solo lugar.</em></h1>
       <p class="lead">Fluxy es la plataforma de Social y Live Commerce que escucha los comentarios, DMs y vivos de tu marca, confirma el stock, y convierte cada consulta en una venta que seguís hasta la entrega.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://wa.me/59891865551?text=Me%20interesa%20Fluxy" target="_blank" rel="noopener">Probar Fluxy <svg class="arrow" width="20" height="20"><use href="#i-arrow"/></svg></a>
-        <button class="btn btn-ghost" type="button" data-video><svg width="14" height="14"><use href="#i-play"/></svg> Ver Fluxy en 60 s</button>
+        <a class="btn btn-primary" href="https://wa.me/59891865551?text=Me%20interesa%20Fluxy" target="_blank" rel="noopener" data-cta="Probar">Probar Fluxy <svg class="arrow" width="20" height="20"><use href="#i-arrow"/></svg></a>
+        <button class="btn btn-ghost" type="button" data-video data-cta="Video"><svg width="14" height="14"><use href="#i-play"/></svg> Ver Fluxy en 60 s</button>
       </div>
     </div>
 
@@ -700,7 +721,7 @@ dialog.vid.vertical video{aspect-ratio:9/16}
         <h3>Fluxy Commerce</h3>
         <p class="plan-for">Para ordenar tus ventas por redes en un solo lugar.</p>
         <div class="price"><p class="amt"><span class="cur">USD</span><b>149</b><span class="per">/mes</span></p><p class="note">Precio fijo, facturación mensual</p></div>
-        <a class="btn btn-ghost" href="https://wa.me/59891865551?text=Me%20interesa%20Fluxy" target="_blank" rel="noopener">Quiero Fluxy Commerce</a>
+        <a class="btn btn-ghost" href="https://wa.me/59891865551?text=Me%20interesa%20Fluxy" target="_blank" rel="noopener" data-cta="Quiero">Quiero Fluxy Commerce</a>
         <ul class="feat"><li><svg width="16" height="16"><use href="#i-check"/></svg><span>WhatsApp, Instagram y TikTok en una sola bandeja</span></li><li><svg width="16" height="16"><use href="#i-check"/></svg><span>Detección de intención de compra</span></li><li><svg width="16" height="16"><use href="#i-check"/></svg><span>Catálogo, clientes, oportunidades y pedidos</span></li><li><svg width="16" height="16"><use href="#i-check"/></svg><span>Gestión manual de envíos</span></li><li><svg width="16" height="16"><use href="#i-check"/></svg><span>Dashboard y atribución de ventas por canal</span></li><li><svg width="16" height="16"><use href="#i-check"/></svg><span>1.000 interacciones por mes</span></li></ul>
       </article>
       <article class="plan pro">
@@ -708,7 +729,7 @@ dialog.vid.vertical video{aspect-ratio:9/16}
         <h3>Fluxy Live</h3>
         <p class="plan-for">Para gestionar todo el ciclo, del vivo a la entrega.</p>
         <div class="price"><p class="amt custom"><b>A medida</b></p><p class="note">Lo cotizamos según tu volumen e integraciones</p></div>
-        <a class="btn btn-primary" href="https://wa.me/59891865551?text=Me%20interesa%20Fluxy" target="_blank" rel="noopener">Quiero Fluxy Live</a>
+        <a class="btn btn-primary" href="https://wa.me/59891865551?text=Me%20interesa%20Fluxy" target="_blank" rel="noopener" data-cta="Quiero">Quiero Fluxy Live</a>
         <ul class="feat"><li><svg width="16" height="16"><use href="#i-check"/></svg><span>Todo lo de Fluxy Commerce</span></li><li><svg width="16" height="16"><use href="#i-check"/></svg><span>Catálogo, precios y stock sincronizados con tus sistemas</span></li><li><svg width="16" height="16"><use href="#i-check"/></svg><span>Links de pago con Mercado Pago y confirmación de pagos</span></li><li><svg width="16" height="16"><use href="#i-check"/></svg><span>Live Commerce en Instagram y TikTok</span></li><li><svg width="16" height="16"><use href="#i-check"/></svg><span>Integración con envíos y seguimiento de entregas</span></li><li><svg width="16" height="16"><use href="#i-check"/></svg><span>Atribución por publicación y producto</span></li></ul>
       </article>
     </div>
