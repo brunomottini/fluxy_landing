@@ -100,6 +100,8 @@ a{color:inherit}
 .btn-primary:hover{background:var(--pink-deep);transform:translateY(-2px)}
 .btn-ghost{background:transparent;color:var(--noche);border:1.5px solid var(--noche);font-size:1rem;font-weight:600}
 .btn-ghost:hover{background:var(--noche);color:#fff}
+.btn-dark{background:var(--noche);color:#fff;box-shadow:0 12px 28px -12px rgba(20,10,40,.55)}
+.btn-dark:hover{transform:translateY(-2px);opacity:.92}
 .btn .arrow{transition:transform .2s}
 .btn:hover .arrow{transform:translateX(3px)}
 .pill{display:inline-flex;align-items:center;gap:5px;font:700 .72rem/1 var(--font);padding:6px 9px;border-radius:999px;white-space:nowrap}
@@ -122,7 +124,9 @@ a{color:inherit}
 .nav-links a{text-decoration:none;color:var(--muted)}
 .nav-links a:hover{color:var(--ink)}
 .nav .btn{min-height:42px;padding:0 1.1rem;font-size:.95rem;font-weight:600}
-@media (max-width:820px){.nav-links{display:none}.nav .btn{margin-left:auto}}
+.nav-actions{display:flex;gap:10px}
+@media (max-width:820px){.nav-links{display:none}.nav-actions{margin-left:auto}}
+@media (max-width:420px){.nav .wrap{gap:12px}.nav-actions{gap:6px}.nav .nav-actions .btn{padding:0 .7rem;font-size:.82rem}.nav-logo img{height:26px}}
 
 /* 1 · HERO */
 .hero{position:relative;overflow:hidden;padding-block:56px 72px;background:
@@ -544,7 +548,10 @@ dialog.vid.vertical video{aspect-ratio:9/16}
       <a href="#integraciones" data-cta="Integraciones">Integraciones</a>
       <a href="#planes" data-cta="Planes">Ver planes</a>
     </nav>
-    <a class="btn btn-primary" href="https://wa.me/59891865551?text=Me%20interesa%20Fluxy" target="_blank" rel="noopener" data-cta="Probar">Probar Fluxy</a>
+    <div class="nav-actions">
+      <a class="btn btn-primary" href="https://wa.me/59891865551?text=Me%20interesa%20Fluxy" target="_blank" rel="noopener" data-cta="Probar">Probar Fluxy</a>
+      <a class="btn btn-dark" href="https://app.fluxy-ai.com/login" data-cta="Login">Iniciar sesión</a>
+    </div>
   </div>
 </header>
 
