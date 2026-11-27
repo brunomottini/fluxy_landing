@@ -55,6 +55,16 @@
   input:focus,select:focus{outline:none;border-color:var(--pink);background:#fff}
   input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#D12B4F;background:#FFF5F7}
   .err{font-size:.82rem;color:#B3203F;min-height:0}
+  fieldset{border:0;margin:0;padding:0;min-width:0}
+  legend{font-weight:700;font-size:.88rem;padding:0;margin-bottom:6px}
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .seg label{position:relative;display:block}
+  .seg input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
+  .seg span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:50px;padding:6px 10px;border-radius:12px;border:1.5px solid var(--line);background:#FBF7FA;font-weight:600;font-size:.95rem;line-height:1.2;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+  .seg span:hover{border-color:#D9C3D1}
+  .seg input:checked + span{border-color:var(--pink);background:#FFF0F6;color:var(--pink-deep);font-weight:800}
+  .seg input:focus-visible + span{outline:3px solid var(--pink);outline-offset:2px}
+  .ventas[aria-invalid="true"] .seg span{border-color:#D12B4F;background:#FFF5F7}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
   .submit{grid-column:1/-1;width:100%;margin-top:6px}
   .submit[disabled]{opacity:.65;cursor:wait;transform:none}
@@ -84,7 +94,7 @@
     .pitch .lead{display:none}
     .box-badge{display:none}
   }
-  @media (max-width:520px){.reg{padding-block:32px 64px}.box{padding:24px 20px;border-radius:20px}form{grid-template-columns:1fr}}
+  @media (max-width:520px){.reg{padding-block:32px 64px}.box{padding:24px 20px;border-radius:20px}form{grid-template-columns:1fr}.seg{gap:6px}.seg span{font-size:.86rem;padding:6px 4px;white-space:nowrap}}
 </style>
 </head>
 <body class="night">
@@ -153,6 +163,15 @@
             <input id="redes" name="redes" required maxlength="120" placeholder="@tumarca" autocapitalize="off" spellcheck="false">
             <span class="err" id="redes-err"></span>
           </div>
+          <fieldset class="field full ventas" id="ventas-group" aria-describedby="ventas-err">
+            <legend>¿Cuántas ventas hacés por mes?</legend>
+            <div class="seg">
+              <label><input type="radio" name="ventas" value="0 a 500" required><span>0 a 500</span></label>
+              <label><input type="radio" name="ventas" value="500 a 2.000"><span>500 a 2.000</span></label>
+              <label><input type="radio" name="ventas" value="2.000 o más"><span>2.000 o más</span></label>
+            </div>
+            <span class="err" id="ventas-err"></span>
+          </fieldset>
           <div class="hp" aria-hidden="true">
             <label for="website">No completar</label>
             <input id="website" name="website" tabindex="-1" autocomplete="off">
@@ -219,31 +238,35 @@
     email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || 'Revisá el email, parece incompleto.'; },
     marca: function (v) { return v.length >= 2 || 'Contanos el nombre de tu marca.'; },
     pais: function (v) { return !!v || 'Elegí tu país.'; },
-    redes: function (v) { return v.replace('@', '').length >= 2 || 'Dejanos la cuenta donde vendés.'; }
+    redes: function (v) { return v.replace('@', '').length >= 2 || 'Dejanos la cuenta donde vendés.'; },
+    ventas: function (v) { return !!v || 'Elegí cuántas ventas hacés por mes.'; }
   };
 
   function validate(name) {
     var el = form.elements[name], ok = checks[name](el.value.trim());
     var msg = ok === true ? '' : ok;
-    el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    // Las opciones de ventas son un grupo: se marca el grupo entero
+    (name === 'ventas' ? document.getElementById('ventas-group') : el).setAttribute('aria-invalid', msg ? 'true' : 'false');
     document.getElementById(name + '-err').textContent = msg;
     return !msg;
   }
   Object.keys(checks).forEach(function (name) {
+    if (name === 'ventas') return;
     form.elements[name].addEventListener('blur', function () { if (this.value) validate(name); });
     form.elements[name].addEventListener('input', function () { if (this.getAttribute('aria-invalid') === 'true') validate(name); });
   });
+  form.querySelectorAll('input[name="ventas"]').forEach(function (r) { r.addEventListener('change', function () { validate('ventas'); }); });
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     errorBox.hidden = true;
     var first = null;
-    Object.keys(checks).forEach(function (name) { if (!validate(name) && !first) first = form.elements[name]; });
+    Object.keys(checks).forEach(function (name) { if (!validate(name) && !first) first = name === 'ventas' ? form.querySelector('input[name="ventas"]') : form.elements[name]; });
     if (first) { first.focus(); return; }
 
     var origen = sessionStorage.getItem('fluxy_src') || 'directo';
     var data = new URLSearchParams();
-    ['nombre', 'email', 'marca', 'pais', 'redes', 'website'].forEach(function (k) { data.append(k, form.elements[k].value.trim()); });
+    ['nombre', 'email', 'marca', 'pais', 'redes', 'ventas', 'website'].forEach(function (k) { data.append(k, form.elements[k].value.trim()); });
     data.append('origen', origen);
 
     btn.disabled = true;
@@ -252,7 +275,7 @@
       .then(function (r) { return r.json(); })
       .then(function (res) {
         if (!res.ok) throw new Error(res.error || 'error');
-        if (window.gtag) gtag('event', 'registro', { origen: origen, pais: form.elements.pais.value });
+        if (window.gtag) gtag('event', 'registro', { origen: origen, pais: form.elements.pais.value, ventas: form.elements.ventas.value });
         var nombre = form.elements.nombre.value.trim().split(' ')[0];
         document.getElementById('done-title').textContent = '¡Listo, ' + nombre + '!';
         document.getElementById('done-mail').textContent = form.elements.email.value.trim();
