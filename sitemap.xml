@@ -2,7 +2,8 @@
 <!-- Al publicar en Academy: sumar la URL nueva y actualizar el lastmod de /academy/ -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://fluxy-ai.com/</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://fluxy-ai.com/academy/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://fluxy-ai.com/academy/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://fluxy-ai.com/academy/de-audiencia-a-clientes/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://fluxy-ai.com/academy/que-es-el-live-commerce/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://fluxy-ai.com/academy/social-commerce-la-venta-ya-empezo-en-los-comentarios/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://fluxy-ai.com/terms-of-service/</loc></url>
