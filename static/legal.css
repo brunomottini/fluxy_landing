@@ -27,3 +27,4 @@ hr{border:0;border-top:1px solid var(--line);margin-block:32px}
 .legal-footer nav{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:12px}
 .legal-footer p{margin:0}
 @media(max-width:540px){body{font-size:.9375rem}.legal-shell{width:calc(100% - 36px)}.legal-header{padding-block:18px}.legal-header .legal-shell{gap:16px}main{padding-block:30px 40px}h2{font-size:1.125rem}}
+.legal-alpha li::marker{content:counter(list-item,lower-alpha) ") "}
