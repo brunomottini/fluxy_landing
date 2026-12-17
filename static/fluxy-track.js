@@ -12,6 +12,7 @@ document.addEventListener('click', function (e) {
   // Conversión: cualquier botón que abre WhatsApp
   var wa = e.target.closest('a[href*="wa.me"]');
   if (wa && window.gtag) gtag('event', 'contacto_whatsapp', { cta: wa.dataset.cta || 'WhatsApp', origen: src });
+  if (wa && window.fbq) fbq('track', 'Contact', { cta: wa.dataset.cta || 'WhatsApp', origen: src });
   var a = e.target.closest('[data-cta]');
   if (!a) return;
   if (a.href && a.href.indexOf('wa.me') > -1 && a.href.indexOf('v%C3%ADa') === -1) {
@@ -20,6 +21,7 @@ document.addEventListener('click', function (e) {
     a.href = u.toString();
   }
   if (window.gtag) gtag('event', 'cta_click', { cta: a.dataset.cta, origen: src });
+  if (window.fbq && a.href && a.href.indexOf('app.fluxy-ai.com/register') > -1) fbq('trackCustom', 'ClicRegistro', { cta: a.dataset.cta, origen: src });
 });
 // Borde del menú al hacer scroll
 (function () {
