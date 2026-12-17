@@ -13,6 +13,7 @@ document.addEventListener('click', function (e) {
   var wa = e.target.closest('a[href*="wa.me"]');
   if (wa && window.gtag) gtag('event', 'contacto_whatsapp', { cta: wa.dataset.cta || 'WhatsApp', origen: src });
   if (wa && window.fbq) fbq('track', 'Contact', { cta: wa.dataset.cta || 'WhatsApp', origen: src });
+  if (wa && window.ttq) ttq.track('Contact', { content_name: wa.dataset.cta || 'WhatsApp' });
   var a = e.target.closest('[data-cta]');
   if (!a) return;
   if (a.href && a.href.indexOf('wa.me') > -1 && a.href.indexOf('v%C3%ADa') === -1) {
@@ -22,6 +23,7 @@ document.addEventListener('click', function (e) {
   }
   if (window.gtag) gtag('event', 'cta_click', { cta: a.dataset.cta, origen: src });
   if (window.fbq && a.href && a.href.indexOf('app.fluxy-ai.com/register') > -1) fbq('trackCustom', 'ClicRegistro', { cta: a.dataset.cta, origen: src });
+  if (window.ttq && a.href && a.href.indexOf('app.fluxy-ai.com/register') > -1) ttq.track('ClickButton', { content_name: a.dataset.cta, description: 'registro' });
 });
 // Borde del menú al hacer scroll
 (function () {
