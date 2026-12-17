@@ -300,7 +300,11 @@
       .then(function (r) { return r.json(); })
       .then(function (res) {
         if (!res.ok) throw new Error(res.error || 'error');
-        if (window.gtag) gtag('event', 'registro', { origen: origen, pais: form.elements.pais.value, ventas: form.elements.ventas.value });
+        if (window.gtag) {
+          gtag('event', 'registro', { origen: origen, pais: form.elements.pais.value, ventas: form.elements.ventas.value });
+          // Conversión de Google Ads "Registro completado" (solo cuando el registro se guardó bien)
+          gtag('event', 'conversion', { send_to: 'AW-17725808040/18F3COSig84dEKi7qYRC', value: 1.0, currency: 'USD' });
+        }
         var nombre = form.elements.nombre.value.trim().split(' ')[0];
         document.getElementById('done-title').textContent = '¡Listo, ' + nombre + '!';
         document.getElementById('done-mail').textContent = form.elements.email.value.trim();
