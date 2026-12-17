@@ -323,6 +323,40 @@ td.z{color:#B3172C}
 .ev span{color:var(--muted);font:500 .7rem var(--mono)}
 @media (max-width:900px){.how-grid{grid-template-columns:1fr}}
 @media (max-width:620px){.events{grid-template-columns:1fr}.mock{padding:14px}.panel{min-height:0}}
+.layer{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:16px}
+.layer .tag{white-space:nowrap;font:800 .75rem var(--font);letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:var(--paper);color:var(--pink-deep);border:1px solid var(--line)}
+.layer .tag.dark{background:var(--noche);color:var(--sun);border-color:var(--noche)}
+.layer b{font-size:1.05rem}
+.you{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:14px;align-items:stretch;margin-bottom:48px}
+.you-card{display:flex;gap:14px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px}
+.you-ic{width:44px;height:44px;flex:none;border-radius:12px;background:var(--niebla);color:var(--pink);display:grid;place-items:center}
+.you-card b{display:block;font-size:1.05rem}
+.you-card div span{display:block;color:var(--muted);font-size:.92rem;line-height:1.4}
+.you-next{display:flex;align-items:center;gap:10px;padding:0 6px;font-weight:700;color:var(--pink-deep);font-size:.95rem;line-height:1.3;max-width:150px}
+.you-next svg{flex:none;color:var(--pink)}
+.how-note{margin-top:28px;max-width:none;font-size:1rem;color:var(--muted)}
+.how-note b{color:var(--ink)}
+@media (max-width:900px){.you{grid-template-columns:1fr}.you-next{max-width:none;justify-content:center;padding:4px 0}.you-next svg{transform:rotate(90deg)}}
+
+/* 3b · EMPEZÁ SOLO */
+.start{background:var(--paper);border-block:1px solid var(--line)}
+.start-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.start-step{border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;display:flex;flex-direction:column;gap:8px;background:var(--paper)}
+.start-n{width:44px;height:44px;border-radius:999px;background:var(--pink);color:#fff;font-weight:800;font-size:1.1rem;display:grid;place-items:center;margin-bottom:6px}
+.start-step p{color:var(--muted);font-size:.97rem}
+.start-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.start-note{display:flex;gap:14px;align-items:flex-start;border-radius:var(--r-lg);padding:22px 24px;background:var(--niebla)}
+.start-note svg{flex:none;margin-top:2px;color:var(--pink-deep)}
+.start-note b{display:block;font-size:1.1rem;margin-bottom:4px}
+.start-note p{color:var(--muted);font-size:.97rem}
+.start-note.dark{background:var(--noche);color:#fff}
+.start-note.dark svg{color:var(--sun)}
+.start-note.dark p{color:var(--on-noche-muted)}
+.start-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:40px}
+.start-cta small{display:block;font-size:1rem;font-weight:600}
+.start-cta a.wa{font-weight:600;color:var(--pink-deep)}
+@media (max-width:900px){.start-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.start-notes{grid-template-columns:1fr}}
+@media (max-width:560px){.start-steps{grid-template-columns:1fr}}
 
 /* 4 · MORNING AFTER */
 .after{background:var(--paper);border-block:1px solid var(--line)}
@@ -707,10 +741,18 @@ dialog.vid.vertical video{aspect-ratio:9/16}
 <section class="section" id="como" aria-labelledby="como-h">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">Con Fluxy</span>
-      <h2 id="como-h">Cada consulta, convertida en venta. <em>En cuatro pasos.</em></h2>
-      <p class="lead">Así funciona la venta en vivo con Fluxy: del comentario en un vivo de Instagram o TikTok, o de un mensaje por WhatsApp, al pedido entregado.</p>
+      <span class="eyebrow">Cómo funciona</span>
+      <h2 id="como-h">Vos seguí publicando. Fluxy vende <em>detrás de cámara.</em></h2>
+      <p class="lead">No cambiás de app ni de rutina. Seguís mostrando tus productos en Instagram y TikTok con posteos, reels y vivos. Fluxy atiende los comentarios y mensajes, y convierte cada consulta en un pedido cobrado.</p>
     </div>
+    <div class="layer"><span class="tag">Adelante de cámara</span><b>Lo que hacés vos</b></div>
+    <ul class="you" role="list">
+      <li class="you-card"><span class="you-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></span><div><b>Publicás un posteo</b><span>Tu producto, con foto y precio.</span></div></li>
+      <li class="you-card"><span class="you-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10.5 9.5l4 2.5-4 2.5z"/></svg></span><div><b>Subís un reel</b><span>Mostrás el producto en acción.</span></div></li>
+      <li class="you-card"><span class="you-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg></span><div><b>Salís en vivo</b><span>Vendés en tiempo real, sin frenar.</span></div></li>
+      <li class="you-next"><svg width="40" height="20" viewBox="0 0 40 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10h34M28 3l8 7-8 7"/></svg>Del resto se encarga Fluxy</li>
+    </ul>
+    <div class="layer"><span class="tag dark">Detrás de cámara</span><b>Lo que hace Fluxy por vos</b></div>
     <div class="how-grid">
       <ul class="steps" role="tablist" aria-label="Cómo funciona Fluxy">
         <li><button class="step-btn" role="tab" id="tab-0" aria-controls="m-0" aria-selected="true"><span class="n">01</span><span class="t">Escucha</span><span class="d">Comentarios, DMs y vivos en una sola bandeja. Fluxy separa a quien quiere comprar de quien solo comenta.</span><span class="bar"></span></button></li>
@@ -776,6 +818,32 @@ dialog.vid.vertical video{aspect-ratio:9/16}
           <span class="sync">Pedido #FX-1042 confirmado · Stock reservado en Pocitos</span>
         </div>
       </div>
+    </div>
+    <p class="lead how-note"><b>Vos tenés el control:</b> elegís en cada red si responde Fluxy o respondés vos. En TikTok, por ahora, Fluxy detecta y registra el pedido, y el mensaje al comprador lo mandás vos.</p>
+  </div>
+</section>
+
+<!-- 3b · Empezá solo -->
+<section class="section start" id="empezar" aria-labelledby="start-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Empezá hoy</span>
+      <h2 id="start-h">Lo configurás vos, <em>sin esperar a nadie.</em></h2>
+      <p class="lead">Creás tu cuenta y dejás todo listo para tu próximo vivo. Si te trabás en algún paso, te ayudamos por WhatsApp.</p>
+    </div>
+    <ol class="start-steps">
+      <li class="start-step"><span class="start-n" aria-hidden="true">1</span><h3>Creá tu cuenta</h3><p>Con tu cuenta de Google o con tu email.</p></li>
+      <li class="start-step"><span class="start-n" aria-hidden="true">2</span><h3>Fluxy arma tu perfil</h3><p>Lee tu Instagram y tu web y completa los datos de tu marca. Vos revisás y confirmás.</p></li>
+      <li class="start-step"><span class="start-n" aria-hidden="true">3</span><h3>Conectá tus canales</h3><p>Instagram, TikTok y Mercado Pago, con las integraciones oficiales.</p></li>
+      <li class="start-step"><span class="start-n" aria-hidden="true">4</span><h3>Cargá tus productos</h3><p>Y elegí, red por red, si responde Fluxy o respondés vos.</p></li>
+    </ol>
+    <div class="start-notes">
+      <div class="start-note dark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><b>Vos tenés el control</b><p>Fluxy no le responde a nadie hasta que vos lo actives. Probás con calma y lo soltás cuando quieras.</p></div></div>
+      <div class="start-note"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg><div><b>Antes de empezar</b><p>Tu Instagram tiene que ser una cuenta Empresa. Se cambia gratis desde la app y no perdés seguidores.</p></div></div>
+    </div>
+    <div class="start-cta">
+      <a class="btn btn-primary" href="https://app.fluxy-ai.com/register" data-cta="Empezá solo">Creá tu cuenta gratis <svg class="arrow" width="20" height="20"><use href="#i-arrow"/></svg></a>
+      <div><small>Primer mes gratis · Sin abono mensual</small><a class="wa" href="https://wa.me/59891865551" target="_blank" rel="noopener">¿Dudas? Escribinos por WhatsApp</a></div>
     </div>
   </div>
 </section>
